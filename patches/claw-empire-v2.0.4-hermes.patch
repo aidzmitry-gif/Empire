@@ -1,0 +1,15 @@
+diff --git a/server/modules/workflow/core/cli-tools.ts b/server/modules/workflow/core/cli-tools.ts
+index 87e312a..41a6b02 100644
+--- a/server/modules/workflow/core/cli-tools.ts
++++ b/server/modules/workflow/core/cli-tools.ts
+@@ -58,8 +58,8 @@ export function createCliTools(deps: CreateCliToolsDeps) {
+         if (!noTools) args.push("--enable", "multi_agent");
+         if (model) args.push("-m", model);
+         if (reasoningLevel) args.push("-c", `model_reasoning_effort="${reasoningLevel}"`);
+-        if (!noTools) args.push("--yolo");
+-        args.push("exec", "--json");
++        if (!noTools) args.push("--sandbox", "workspace-write", "--ask-for-approval", "never");
++        args.push("exec", "--json", "--skip-git-repo-check");
+         if (noTools) args.push("--sandbox", "read-only");
+         return args;
+       }

@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.hermes/schemas/daily-portfolio-brief.schema.json",
+  "title": "Daily portfolio brief",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["runId", "generatedAt", "graphHealth", "memoryHealth", "summary", "projects", "risks", "uncertainties", "review"],
+  "properties": {
+    "runId": { "type": "string", "minLength": 1 },
+    "generatedAt": { "type": "string", "format": "date-time" },
+    "graphHealth": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "graphPath", "freshnessKnown"],
+      "properties": {
+        "status": { "enum": ["healthy", "warning", "unavailable"] },
+        "graphPath": { "type": "string", "minLength": 1 },
+        "freshnessKnown": { "type": "boolean" },
+        "notes": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "memoryHealth": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "lastSuccessfulSync", "staleProjects", "conflicts"],
+      "properties": {
+        "status": { "enum": ["fresh", "stale", "conflict", "unavailable"] },
+        "lastSuccessfulSync": { "type": ["string", "null"], "format": "date-time" },
+        "staleProjects": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "conflicts": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+      }
+    },
+    "summary": { "type": "string", "minLength": 1 },
+    "projects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "status", "findings", "evidence"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "status": { "enum": ["active", "attention", "blocked", "paused", "completed", "unknown"] },
+          "findings": { "type": "array", "items": { "type": "string" } },
+          "evidence": { "$ref": "#/$defs/evidenceList" }
+        }
+      }
+    },
+    "risks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["severity", "description", "evidence"],
+        "properties": {
+          "severity": { "enum": ["low", "medium", "high"] },
+          "description": { "type": "string", "minLength": 1 },
+          "evidence": { "$ref": "#/$defs/evidenceList" }
+        }
+      }
+    },
+    "uncertainties": { "type": "array", "items": { "type": "string" } },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["decision", "notes"],
+      "properties": {
+        "decision": { "enum": ["approved", "revision-required", "needs-human-input"] },
+        "notes": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  },
+  "$defs": {
+    "evidenceList": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["sourceFile", "relationType"],
+        "properties": {
+          "sourceFile": { "type": "string", "minLength": 1 },
+          "sourceLocation": { "type": "string" },
+          "relationType": { "enum": ["EXTRACTED", "INFERRED", "AMBIGUOUS"] }
+        }
+      }
+    }
+  }
+}

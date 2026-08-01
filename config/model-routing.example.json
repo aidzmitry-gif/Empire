@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "status": "candidates-until-benchmark",
+  "routes": {
+    "coordination": {
+      "preferredNode": "ai-main",
+      "candidates": ["gpt-oss-120b", "qwen3.5-122b-a10b"],
+      "fallbackNode": "ai-worker"
+    },
+    "portfolio-analysis": {
+      "preferredNode": "ai-worker",
+      "candidates": ["qwen3.6-35b-a3b", "qwen3-30b-a3b-instruct"],
+      "fallbackNode": "ai-main"
+    },
+    "code": {
+      "preferredNode": "ai-worker",
+      "candidates": ["qwen3-coder-next-80b"],
+      "fallbackNode": "ai-main"
+    },
+    "quality-review": {
+      "preferredNode": "ai-main",
+      "candidates": ["gpt-oss-120b", "qwen3.5-122b-a10b"],
+      "fallbackNode": "ai-worker"
+    },
+    "knowledge-maintenance": {
+      "preferredNode": "ai-worker",
+      "candidates": ["qwen3.6-35b-a3b", "qwen3-30b-a3b-instruct"],
+      "fallbackNode": "ai-main",
+      "mode": "proposal-only"
+    },
+    "personal-assistance": {
+      "preferredNode": "ai-main",
+      "candidates": ["gpt-oss-120b", "qwen3.5-122b-a10b"],
+      "fallbackNode": "ai-worker",
+      "externalActionsRequireOwnerApproval": true
+    },
+    "embedding": {
+      "preferredNode": "ai-worker",
+      "candidates": ["bge-m3", "nomic-embed-text-v1.5"]
+    }
+  },
+  "limits": {
+    "maxConcurrentLargeModelsPerNode": 1,
+    "maxTaskRetries": 1,
+    "requireHumanApprovalForExternalWrites": true
+  }
+}

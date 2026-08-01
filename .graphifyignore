@@ -1,0 +1,10 @@
+vendor/
+reports/
+backups/
+graphify-out/
+audits/claw-empire-scripts-graphify/cache/
+**/.git/
+**/node_modules/
+**/data/
+**/*.sqlite
+**/.env

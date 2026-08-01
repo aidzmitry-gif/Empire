@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "decision": "recommended-for-isolated-pilot",
+  "version": "2.0.4",
+  "controlPlane": "claw-empire",
+  "paperclipDuringPilot": "stopped",
+  "bind": {
+    "initial": "127.0.0.1",
+    "lanAfterAuthTest": "REPLACE_MINI1_LAN_IP",
+    "apiPort": 8790,
+    "devUiPort": 8800,
+    "publicInternet": false
+  },
+  "security": {
+    "apiAuthTokenRequiredForLan": true,
+    "oauthEncryptionSecretRequired": true,
+    "inboxDisabledUntilNeeded": true,
+    "autoUpdateEnabled": false,
+    "routerPortForwarding": false
+  },
+  "execution": {
+    "policy": "subscription-and-local-only",
+    "defaultProvider": "codex-cli-chatgpt-subscription",
+    "paidApiProvidersEnabled": false,
+    "localFallback": "lm-studio"
+  },
+  "office": {
+    "pack": "report",
+    "employees": [
+      {
+        "id": "portfolio-coordinator",
+        "displayName": "Координатор",
+        "provider": "codex",
+        "department": "Планирование",
+        "instructionFile": "agents/coordinator.md"
+      },
+      {
+        "id": "portfolio-analyst",
+        "displayName": "Аналитик",
+        "provider": "codex",
+        "department": "Исследование",
+        "instructionFile": "agents/portfolio-analyst.md"
+      },
+      {
+        "id": "quality-reviewer",
+        "displayName": "Контролер качества",
+        "provider": "codex",
+        "department": "Проверка",
+        "instructionFile": "agents/quality-reviewer.md"
+      },
+      {
+        "id": "portfolio-archivist",
+        "displayName": "Архивариус",
+        "provider": "codex",
+        "department": "Архив и память",
+        "instructionFile": "agents/archivist.md"
+      },
+      {
+        "id": "owner-personal-assistant",
+        "displayName": "Личный помощник",
+        "provider": "codex",
+        "department": "Кабинет руководителя",
+        "instructionFile": "agents/personal-assistant.md"
+      }
+    ]
+  },
+  "knowledge": {
+    "provider": "graphify",
+    "mode": "read-only",
+    "portfolioRoot": "C:\\AI\\data\\graphify",
+    "maintenanceWorkflow": "workflows/knowledge-maintenance.md",
+    "writesRequireHumanApproval": true
+  },
+  "ownerInterface": {
+    "employeeId": "owner-personal-assistant",
+    "dailyBriefWorkflow": "workflows/owner-daily-brief.md",
+    "conversationMemoryWorkflow": "workflows/conversation-memory-ingest.md",
+    "conversationMemoryConfig": "config/conversation-memory.example.json",
+    "externalActionsRequireOwnerApproval": true
+  }
+}

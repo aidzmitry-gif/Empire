@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.hermes/schemas/owner-daily-brief.schema.json",
+  "title": "Owner Daily Brief",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["runId", "generatedAt", "timezone", "priorities", "decisions", "teamActivity", "draftActions", "unknowns"],
+  "properties": {
+    "runId": { "type": "string", "minLength": 1 },
+    "generatedAt": { "type": "string", "format": "date-time" },
+    "timezone": { "type": "string", "minLength": 1 },
+    "priorities": {
+      "type": "array",
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["title", "urgency", "reason", "sources"],
+        "properties": {
+          "title": { "type": "string", "minLength": 1 },
+          "urgency": { "enum": ["now", "today", "this-week", "later"] },
+          "reason": { "type": "string", "minLength": 1 },
+          "sources": { "$ref": "#/$defs/sourceList" }
+        }
+      }
+    },
+    "decisions": {
+      "type": "array",
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["question", "options", "recommendedOption", "requiresOwnerApproval"],
+        "properties": {
+          "question": { "type": "string", "minLength": 1 },
+          "options": { "type": "array", "minItems": 2, "items": { "type": "string", "minLength": 1 } },
+          "recommendedOption": { "type": ["string", "null"] },
+          "requiresOwnerApproval": { "const": true }
+        }
+      }
+    },
+    "teamActivity": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+    "draftActions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["type", "summary", "external", "requiresOwnerApproval"],
+        "properties": {
+          "type": { "enum": ["task", "message", "meeting", "reminder", "knowledge-change"] },
+          "summary": { "type": "string", "minLength": 1 },
+          "external": { "type": "boolean" },
+          "requiresOwnerApproval": { "const": true }
+        }
+      }
+    },
+    "unknowns": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+  },
+  "$defs": {
+    "sourceList": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["source", "location"],
+        "properties": {
+          "source": { "type": "string", "minLength": 1 },
+          "location": { "type": ["string", "null"] },
+          "confirmedAt": { "type": ["string", "null"], "format": "date-time" }
+        }
+      }
+    }
+  }
+}

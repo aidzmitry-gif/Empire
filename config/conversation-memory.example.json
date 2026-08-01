@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "enabled": true,
+  "inboxRoot": "C:\\AI\\data\\conversation-inbox",
+  "privateArchiveRoot": "C:\\AI\\data\\conversation-archive",
+  "acceptedExtensions": [".mp3", ".wav", ".m4a", ".mp4", ".webm", ".ogg", ".flac", ".txt", ".srt", ".vtt"],
+  "transcription": {
+    "mode": "local-only",
+    "engine": "erp-faster-whisper",
+    "runtimePython": "D:\\6 Проекты\\CRM ERP\\voice-consultant\\.venv\\Scripts\\python.exe",
+    "model": "small",
+    "computeType": "int8",
+    "device": "cpu",
+    "language": "auto",
+    "speakerSeparation": {
+      "mode": "separate-tracks-preferred",
+      "ownerTrackRole": "owner",
+      "counterpartyTrackRole": "counterparty",
+      "mixedTrackFallbackRole": "unknown",
+      "automaticDiarization": "not-enabled"
+    },
+    "cloudFallbackEnabled": false
+  },
+  "classification": {
+    "projectRegistry": "C:\\AI\\data\\graphify\\portfolio\\projects.json",
+    "autoSuggestThreshold": 0.85,
+    "humanReviewThreshold": 0.6,
+    "belowThreshold": "unassigned"
+  },
+  "projectWrites": {
+    "mode": "proposal-only",
+    "summaryDirectory": "docs/conversations",
+    "decisionDirectory": "docs/decisions",
+    "statusFile": "PROJECT_STATUS.md",
+    "requiresOwnerApproval": true,
+    "storeRawAudioInProject": false,
+    "storeFullTranscriptInProject": false
+  },
+  "privacy": {
+    "requireRecordingRightsConfirmation": true,
+    "excludeSecrets": true,
+    "excludeUnrelatedPersonalData": true,
+    "indexRawTranscriptInGraphify": false,
+    "retentionDaysRawAudio": 90,
+    "retentionDaysTranscript": 365
+  }
+}

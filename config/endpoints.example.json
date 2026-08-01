@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "mode": "lan-only",
+  "endpoints": [
+    {
+      "id": "claw-empire",
+      "node": "ai-control",
+      "host": "REPLACE_MINI1_IP",
+      "port": 8790,
+      "protocol": "http",
+      "exposeTo": "home-lan"
+    },
+    {
+      "id": "paperclip",
+      "node": "ai-control",
+      "host": "REPLACE_MINI1_IP",
+      "port": 3100,
+      "protocol": "http",
+      "exposeTo": "home-lan"
+    },
+    {
+      "id": "lmstudio-main",
+      "node": "ai-main",
+      "host": "REPLACE_MAC_IP",
+      "port": 1234,
+      "protocol": "http",
+      "exposeTo": "ai-control"
+    },
+    {
+      "id": "lmstudio-worker",
+      "node": "ai-worker",
+      "host": "REPLACE_MINI2_IP",
+      "port": 1234,
+      "protocol": "http",
+      "exposeTo": "ai-control"
+    },
+    {
+      "id": "hermes-main",
+      "node": "ai-main",
+      "host": "REPLACE_MAC_IP",
+      "port": 8081,
+      "protocol": "http",
+      "exposeTo": "ai-control",
+      "provisionalPort": true
+    },
+    {
+      "id": "hermes-worker",
+      "node": "ai-worker",
+      "host": "REPLACE_MINI2_IP",
+      "port": 8081,
+      "protocol": "http",
+      "exposeTo": "ai-control",
+      "provisionalPort": true
+    }
+  ],
+  "forbidden": [
+    "router-port-forwarding",
+    "public-internet-binding",
+    "tailscale-dependency"
+  ]
+}

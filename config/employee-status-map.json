@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "note": "Claw-Empire values verified against v2.0.4 source types and SQLite constraints; display semantics remain a Hermes policy.",
+  "mappings": [
+    { "canonical": "idle", "officeDisplay": "Свободен", "clawAgent": "idle", "clawTask": null },
+    { "canonical": "queued", "officeDisplay": "В очереди", "clawAgent": "idle", "clawTask": "planned" },
+    { "canonical": "running", "officeDisplay": "Работает", "clawAgent": "working", "clawTask": "in_progress" },
+    { "canonical": "waiting-input", "officeDisplay": "Ждет ответа", "clawAgent": "idle", "clawTask": "collaborating" },
+    { "canonical": "waiting-approval", "officeDisplay": "Ждет подтверждения", "clawAgent": "idle", "clawTask": "review" },
+    { "canonical": "completed", "officeDisplay": "Завершил", "clawAgent": "idle", "clawTask": "done" },
+    { "canonical": "error", "officeDisplay": "Ошибка", "clawAgent": "idle", "clawTask": "review" },
+    { "canonical": "stopped", "officeDisplay": "Остановлен", "clawAgent": "idle", "clawTask": "planned" }
+  ]
+}

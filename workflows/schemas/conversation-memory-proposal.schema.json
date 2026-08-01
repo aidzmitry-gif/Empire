@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.hermes/schemas/conversation-memory-proposal.schema.json",
+  "title": "Conversation Memory Proposal",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["recordingId", "sourceSha256", "recordedAt", "transcript", "projectMatches", "memories", "unassigned", "review"],
+  "properties": {
+    "recordingId": { "type": "string", "minLength": 1 },
+    "sourceSha256": { "type": "string", "pattern": "^[a-fA-F0-9]{64}$" },
+    "recordedAt": { "type": "string", "format": "date-time" },
+    "transcript": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "language", "engine", "speakerSeparation", "localProcessing", "unclearRanges"],
+      "properties": {
+        "path": { "type": "string", "minLength": 1 },
+        "language": { "type": "string", "minLength": 1 },
+        "engine": { "const": "erp-faster-whisper" },
+        "speakerSeparation": { "enum": ["separate-tracks", "mixed-track-no-diarization", "provided-transcript"] },
+        "localProcessing": { "const": true },
+        "unclearRanges": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+      }
+    },
+    "projectMatches": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["projectId", "confidence", "status", "evidence"],
+        "properties": {
+          "projectId": { "type": ["string", "null"] },
+          "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+          "status": { "enum": ["suggested", "needs-owner-selection", "unassigned"] },
+          "evidence": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+        }
+      }
+    },
+    "memories": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["projectId", "kind", "summary", "sourceRange", "target", "sensitivity", "requiresOwnerApproval"],
+        "properties": {
+          "projectId": { "type": "string", "minLength": 1 },
+          "kind": { "enum": ["decision", "action", "fact", "risk", "question"] },
+          "summary": { "type": "string", "minLength": 1 },
+          "sourceRange": { "type": "string", "minLength": 1 },
+          "target": { "enum": ["conversation-summary", "decision-record", "task", "project-status"] },
+          "sensitivity": { "enum": ["project", "confidential", "personal"] },
+          "requiresOwnerApproval": { "const": true }
+        }
+      }
+    },
+    "unassigned": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["decision", "notes"],
+      "properties": {
+        "decision": { "enum": ["approved", "revision-required", "needs-human-input"] },
+        "notes": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}

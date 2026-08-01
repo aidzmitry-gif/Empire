@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "networkMode": "lan-only",
+  "remoteOverlayVpn": "disabled",
+  "nodes": [
+    {
+      "id": "ai-control",
+      "device": "Mini PC 1",
+      "platform": "Strix Halo",
+      "memoryGiB": 128,
+      "storage": "C: 2 TB",
+      "address": "REPLACE_WITH_DHCP_RESERVED_IP",
+      "roles": ["paperclip", "graphify", "control-database", "logs", "backup-coordinator"],
+      "inference": "disabled-during-pilot",
+      "verified": false
+    },
+    {
+      "id": "ai-main",
+      "device": "Mac Studio",
+      "platform": "Apple Silicon",
+      "memoryGiB": 192,
+      "address": "REPLACE_WITH_DHCP_RESERVED_IP",
+      "roles": ["hermes-gateway", "primary-inference", "reasoning", "quality-review"],
+      "verified": false
+    },
+    {
+      "id": "ai-worker",
+      "device": "Mini PC 2",
+      "platform": "Strix Halo",
+      "memoryGiB": 128,
+      "address": "REPLACE_WITH_DHCP_RESERVED_IP",
+      "roles": ["hermes-gateway", "fast-inference", "background-jobs"],
+      "verified": false
+    },
+    {
+      "id": "owner-laptop",
+      "device": "ROG Flow Z13 GZ302EA",
+      "platform": "Strix Halo",
+      "memoryGiB": 128,
+      "address": "dynamic",
+      "roles": ["development", "administration", "browser-console", "temporary-test-inference"],
+      "alwaysOnServices": [],
+      "verified": true
+    }
+  ]
+}
